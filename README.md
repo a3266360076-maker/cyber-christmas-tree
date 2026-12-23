@@ -1,6 +1,6 @@
 # 赛博粒子圣诞树 · Cyber Christmas Tree
 
-一个**单文件、零依赖**的 3D 粒子圣诞树网页：手写 WebGL1 着色器实时绘制冷杉光针、玻璃挂饰、极光天幕与失焦光斑；8 张金框照片挂在树上，触发「星河漫屏」后飞上公转轨道随树旋转。手机微信里点开就能玩。
+同一棵 3D 光绘冷杉，两个版本：**网页版**（单文件 WebGL1，`index.html`，手机微信可开，触控交互）与 **桌面版 · 光杉 LUMIÈRE**（`desktop/christmas_tree_pro.py`，pygame + numpy，**摄像头手势交互**：挥手旋转 / 张手星河 / 捏合凝视照片）。
 
 <p>
   <img src="screenshots/01_portrait_normal.jpg" width="220" alt="竖屏常态">
@@ -9,13 +9,20 @@
 </p>
 <img src="screenshots/04_landscape_starburst.jpg" width="720" alt="横屏星河爆发">
 
-## 在线体验
+**桌面版预览**（CPU 实时渲染）
+
+<p>
+  <img src="screenshots/desktop_01_normal.jpg" width="420" alt="桌面版常态">
+  <img src="screenshots/desktop_02_starburst.jpg" width="420" alt="桌面版张手星河">
+</p>
+
+## 网页版 · 在线体验
 
 - GitHub Pages 在线体验：<https://a3266360076-maker.github.io/cyber-christmas-tree/>（手机微信、手机浏览器、电脑浏览器直接点开）
 - GitHub 仓库：<https://github.com/a3266360076-maker/cyber-christmas-tree>
 - 也可以直接把 `index.html` 下载到本地双击打开（不需要服务器、不需要联网）
 
-## 特性
+## 网页版特性
 
 - **纯手写 WebGL1，单文件 `index.html`**：不加载任何外部 JS、字体、图片或音频，照片以 base64 内嵌；ES5 语法 + 标准 WebGL1，无扩展依赖。
 - **光针冷杉**：14 层轮生枝、约 3 万根发光针叶（手机自动抽稀到 80%），树顶八芒冬至星套着柔环与横长芒。
@@ -27,7 +34,7 @@
 - **保存贺卡**：把当前画面加上标题合成为 JPEG，全屏展示，手机长按即可存相册（已按微信长按存图适配）。
 - **自适应**：竖屏 / 横屏 / 桌面窗口自动重排；DPR 上限 2 且限制物理像素总量；`env(safe-area-inset-*)` 适配刘海屏。
 
-## 操作
+## 网页版操作
 
 | 操作 | 效果 |
 | --- | --- |
@@ -39,18 +46,74 @@
 | 右上角「横屏」 | 页面强制横屏铺满（并尽量锁定方向 / 进入全屏），再点一次恢复竖屏 |
 | 手机真的横过来 / 电脑窗口缩放 | 自动走横屏或竖屏布局，无需手动切换 |
 
+## 桌面版 · 光杉 LUMIÈRE（摄像头手势交互）
+
+纯 pygame + numpy 的 CPU 实时渲染：3 万余根三维「光针」沿 14 层轮生枝分布，没有贴图、没有视频、没有 shader。摄像头就绪后自动切到手势互动，手放下则回到自动巡航。
+
+### 运行
+
+```bash
+pip install pygame numpy                 # 必需
+pip install mediapipe opencv-python      # 可选：摄像头手势（不装则自动退回鼠标 / 键盘）
+python desktop/christmas_tree_pro.py     # 默认全屏启动
+```
+
+Windows 也可以直接双击 `desktop/run_tree.bat`。其他参数：
+
+| 参数 | 作用 |
+| --- | --- |
+| `--windowed` | 窗口模式（1000×750） |
+| `--no-camera` | 关闭摄像头，仅鼠标 / 键盘 |
+| `--make-samples` | 在 photos/ 生成 4 张示例照片后退出 |
+| `--selftest` | 无窗口自测并导出截图到 `_frame_*.png` |
+
+- 手势模型 `desktop/hand_landmarker.task`（MediaPipe HandLandmarker，约 7.8MB）已随仓库提供；模型加载、开摄像头、首帧渲染并行跑，不等它们画面先出。
+- 照片放在 `desktop/photos/`（已带 8 张示例）：直接替换或往里加图即可，挂点从 8 个自动扩展到最多 12 个。没有照片也能跑，只是右键凝视无图可看（可用 `--make-samples` 生成示例）。
+- HUD 顶部会提示状态：`手势启动中` → `手势已就绪`；没有摄像头或没装 mediapipe 时提示 `无手势模型（鼠标）`。
+
+### 手势（摄像头就绪后自动启用）
+
+| 手势 | 效果 |
+| --- | --- |
+| 挥手 | 旋转圣诞树 |
+| 张手 | 星野漫屏：3 万光针沿两条旋臂卷成斜悬星系 + 多彩星云 + 极光绸带（同 B 键）；收手聚拢回杉 |
+| 捏合 | 放大离镜头最近的照片凝视（锁定期间不随树转动自动换片）；凝视中手左右滑动 → 上一张 / 下一张（到头即停） |
+
+### 鼠标 / 键盘（桌面版）
+
+| 操作 | 效果 |
+| --- | --- |
+| 左右移动 | 旋转（无操作 15 秒后自动恢复慢自转） |
+| 按住左键 / 空格 | 光羽化星河，松开聚拢 |
+| 按住右键 | 放大离镜头最近的照片凝视；滚轮 / ← → / A D 切换（到头即停，不循环） |
+| C / 1 2 3 4 | 切换配色 / 直接选第 1–4 套（极夜鎏金 / 青瓷极光 / 绛夜玫瑰 / 月白鸢尾） |
+| B | 一键爆发成星野（同张手），再按一次收回 |
+| H | 纯净截图到 `screens/shot_*.png`（后台写盘不卡帧） |
+| F | 隐藏 / 显示全部界面（纯净录屏；隐藏期间 H 照常可用） |
+| ESC | 退出 |
+
+渲染耗时基准：`cd desktop && python _bench.py`（可加环境变量 `TREE_LOW_DIV=2` 对比低分辨率缓冲）。
+
 ## 目录结构
 
 ```
 .
-├── index.html              # 构建产物：单文件成品，直接打开即可（照片已内嵌）
+├── index.html              # 网页版成品：单文件，直接打开即可（照片已内嵌）
 ├── src/
-│   ├── _tpl.html           # 源模板（含占位符 __PHOTOS_JSON__，不要直接打开）
+│   ├── _tpl.html           # 网页版源模板（含占位符 __PHOTOS_JSON__，不要直接打开）
 │   └── _photos.json        # 8 张照片的 base64 dataURL 数组，按顺序对应树上 8 个挂点
 ├── tools/
 │   └── build_index.py      # 把 src/_photos.json 注入 src/_tpl.html → 生成 index.html
-├── photos/                 # 示例照片原图（可选，仅供替换时参考构图）
-├── screenshots/            # 预览截图
+├── desktop/
+│   ├── christmas_tree_pro.py  # 桌面版主程序（pygame + numpy，手势 / 鼠标 / 键盘）
+│   ├── hand_landmarker.task   # MediaPipe 手势模型
+│   ├── requirements.txt
+│   ├── run_tree.bat           # Windows 一键启动
+│   ├── _bench.py              # 渲染耗时基准
+│   └── photos/                # 桌面版照片（8 张示例，可换成自己的）
+├── photos/                 # 网页版用的 8 张照片（420×630 JPEG 源文件）
+├── screenshots/            # 预览截图（网页版 4 张 + 桌面版 2 张）
+├── LICENSE
 └── README.md
 ```
 
