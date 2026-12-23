@@ -11,7 +11,8 @@
 
 ## 在线体验
 
-- GitHub Pages：<https://a3266360076-maker.github.io/cyber-christmas-tree/>（如果打不开，说明 Pages 还没开：仓库 Settings → Pages → Source 选 `main` / `/ (root)` 保存即可）
+- GitHub Pages 在线体验：<https://a3266360076-maker.github.io/cyber-christmas-tree/>（手机微信、手机浏览器、电脑浏览器直接点开）
+- GitHub 仓库：<https://github.com/a3266360076-maker/cyber-christmas-tree>
 - 也可以直接把 `index.html` 下载到本地双击打开（不需要服务器、不需要联网）
 
 ## 特性

@@ -26,7 +26,7 @@ def main():
     if MARK not in tpl:
         raise SystemExit("placeholder %s not found in template" % MARK)
     out = tpl.replace(MARK, photos)
-    with open(OUT, "w", encoding="utf-8") as f:
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
     print("built %s  (%d bytes, %d embedded photos)"
           % (OUT, len(out), len(__import__("json").loads(photos))))
