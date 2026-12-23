@@ -1,4 +1,4 @@
-# 赛博粒子圣诞树 · Cyber Christmas Tree
+# 赛博粒子圣诞树 · 手势交互版 · Cyber Christmas Tree
 
 同一棵 3D 光绘冷杉，两个版本：**网页版**（单文件 WebGL1，`index.html`，手机微信可开，触控交互）与 **桌面版 · 光杉 LUMIÈRE**（`desktop/christmas_tree_pro.py`，pygame + numpy，**摄像头手势交互**：挥手旋转 / 张手星河 / 捏合凝视照片）。
 
